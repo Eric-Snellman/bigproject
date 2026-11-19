@@ -6,16 +6,16 @@ I plan on making a inventory website to help me understand and use databases so 
 
 ## Tekniker
 
-- Frontend:
-- Backend:
-- Datalagring:
+- Frontend: HTML och css
+- Backend: VAnilla javascript
+- Datalagring: En databs i js
 
 ## Arbetslogg
 
 ### Dag 1 – Datum:19.11
-- Vad har jag gjort?
-- Vad har jag lärt mig?
-- Vad behöver jag göra härnäst?
+- Vad har jag gjort? Fixat html all objekt som jag behöver
+- Vad har jag lärt mig? Åter lärt mig några saker som jag hade glömmt
+- Vad behöver jag göra härnäst? börja fixa css och js
 
 ### Dag 2 – Datum:
 - Vad har jag gjort?
