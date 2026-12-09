@@ -251,6 +251,157 @@ function updateDashboard() {
         "€" + totalValue.toFixed(2);
 }
 
-// 8. START APPLICATION
+// 9. STOCK MOVEMENTS
 
+const movementForm = document.querySelector("#movementForm");
+const movementProduct = document.querySelector("#movementProduct");
+const movementType = document.querySelector("#movementType");
+const movementQuantity = document.querySelector("#movementQuantity");
+const movementHistory = document.querySelector("#movementHistory");
+
+// Load previous movement history
+let movements = [];
+
+const savedMovements = localStorage.getItem("inventoryMovements");
+
+if (savedMovements) {
+    try {
+        movements = JSON.parse(savedMovements);
+    } catch (error) {
+        movements = [];
+    }
+}
+
+// Fill product dropdown
+function updateProductDropdown() {
+
+    const selectedValue = movementProduct.value;
+
+    movementProduct.innerHTML =
+        '<option value="">Select Product</option>';
+
+    products.forEach(product => {
+
+        const option = document.createElement("option");
+
+        option.value = product.id;
+        option.textContent = product.name +
+            " (Stock: " + product.quantity + ")";
+
+        movementProduct.appendChild(option);
+    });
+
+    movementProduct.value = selectedValue;
+}
+
+// Display movement history
+function displayMovementHistory() {
+
+    movementHistory.innerHTML = "";
+
+    movements.forEach(movement => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            movement.date,
+            movement.product,
+            movement.type === "in" ? "Stock In" : "Stock Out",
+            movement.quantity
+        ];
+
+        values.forEach(value => {
+
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+
+        });
+
+        movementHistory.appendChild(row);
+    });
+}
+
+// Record a stock movement
+movementForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const selectedId = movementProduct.value;
+    const type = movementType.value;
+    const quantity = Number(movementQuantity.value);
+
+    const product = products.find(
+        item => item.id === selectedId
+    );
+
+    if (!product) {
+        alert("Please select a valid product.");
+        return;
+    }
+
+    if (!Number.isInteger(quantity) || quantity <= 0) {
+        alert("Please enter a valid quantity.");
+        return;
+    }
+
+    // Stock In
+    if (type === "in") {
+
+        product.quantity += quantity;
+
+    }
+
+    // Stock Out
+    else if (type === "out") {
+
+        if (quantity > product.quantity) {
+
+            alert("Not enough stock available!");
+
+            return;
+        }
+
+        product.quantity -= quantity;
+    }
+
+    // Save movement information
+    const newMovement = {
+
+        date: new Date().toLocaleString(),
+
+        product: product.name,
+
+        type: type,
+
+        quantity: quantity
+
+    };
+
+    movements.unshift(newMovement);
+
+    // Save everything
+    localStorage.setItem(
+        "inventoryMovements",
+        JSON.stringify(movements)
+    );
+
+    saveProducts();
+
+    // Update the website
+    displayProducts();
+    updateProductDropdown();
+    displayMovementHistory();
+
+    movementForm.reset();
+
+    alert("Stock movement recorded successfully!");
+
+});
+
+// Initialize stock movement section
+updateProductDropdown();
+displayMovementHistory();
+
+// 8. START APPLICATION
 displayProducts();

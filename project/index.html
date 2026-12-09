@@ -191,30 +191,51 @@
       </table>
     </section>
 
+
+    <!-- Stock Movements -->
     <section id="movements">
       <h2>Stock Movements</h2>
 
-      <form>
+      <h3>Record Stock Movement</h3>
+
+      <form id="movementForm">
+
         <label for="movementProduct">Product:</label>
-        <select id="movementProduct" name="movementProduct">
+        <select id="movementProduct" required>
           <option value="">Select Product</option>
-          <option value="1">Gaming Mouse</option>
-          <option value="2">Mechanical Keyboard</option>
-          <option value="3">Gaming Monitor</option>
         </select>
 
         <label for="movementType">Movement Type:</label>
-        <select id="movementType" name="movementType">
+        <select id="movementType" required>
           <option value="in">Stock In</option>
           <option value="out">Stock Out</option>
         </select>
 
         <label for="movementQuantity">Quantity:</label>
-        <input type="number" id="movementQuantity" name="movementQuantity">
+        <input type="number" id="movementQuantity" min="1" step="1" required>
 
         <button type="submit">Record Movement</button>
+
       </form>
+
+      <h3>Movement History</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Product</th>
+            <th>Movement</th>
+            <th>Quantity</th>
+          </tr>
+        </thead>
+
+        <tbody id="movementHistory">
+        </tbody>
+      </table>
+
     </section>
+    /section>
 
     <section id="reports">
       <h2>Reports</h2>
